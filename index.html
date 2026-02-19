@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>meteor</title>
+<style>
+    body {
+        margin: 0;
+        background: #111;
+        overflow: hidden;
+    }
+    canvas {
+        display: block;
+        margin: auto;
+        background: black;
+        touch-action: none; /* important for mobile touch */
+    }
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const WINDOW_WIDTH = 800;
+const WINDOW_HEIGHT = 600;
+
+/* ============================================================
+   GLOBALS
+   ============================================================ */
+const canvas = document.getElementById("game");
+canvas.width = WINDOW_WIDTH;
+canvas.height = WINDOW_HEIGHT;
+
+const ctx = canvas.getContext("2d");
+
+let running = true;
+
+/* ============================================================
+   INPUT
+   ============================================================ */
+const keys = {};
+
+window.addEventListener("keydown", (e) => {
+    keys[e.key] = true;
+});
+
+window.addEventListener("keyup", (e) => {
+    keys[e.key] = false;
+});
+
+/* ============================================================
+   SIMPLE TOUCH CONTROLS
+   ============================================================ */
+canvas.addEventListener("touchstart", function(e) {
+    e.preventDefault(); // stop scrolling
+
+    const rect = canvas.getBoundingClientRect();
+    const touchX = e.touches[0].clientX - rect.left;
+
+    // Left half
+    if (touchX < WINDOW_WIDTH / 2) {
+        if (px > 0) px -= w;
+    }
+    // Right half
+    else {
+        if (px < 400) px += w;
+    }
+});
+
+/* ============================================================
+   RENDERER
+   ============================================================ */
+function clear_screen(color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
+}
+
+function draw_rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+}
+
+function draw_text(text, x, y, size = 20, color = "white") {
+    ctx.fillStyle = color;
+    ctx.font = size + "px Arial";
+    ctx.fillText(text, x, y);
+}
+
+/* ============================================================
+   GAME STATE
+   ============================================================ */
+let w = 20;
+let h = 20;
+
+let m1x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m1y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m2x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m2y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m3x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m3y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m4x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m4y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m5x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m5y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m6x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m6y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m7x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m7y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m8x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m8y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m9x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m9y = (Math.floor(Math.random() * 10) + 1) * 20;
+let m10x = (Math.floor(Math.random() * 20) + 1) * 20;
+let m10y = (Math.floor(Math.random() * 10) + 1) * 20;
+
+let count = 0;
+let score = 0;
+let px = 200;
+let py = 300;
+
+/* ============================================================
+   RESET METEORS
+   ============================================================ */
+function reset() {
+    m1x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m1y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m2x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m2y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m3x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m3y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m4x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m4y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m5x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m5y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m6x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m6y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m7x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m7y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m8x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m8y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m9x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m9y = (Math.floor(Math.random() * 10) + 1) * 20;
+    m10x = (Math.floor(Math.random() * 20) + 1) * 20;
+    m10y = (Math.floor(Math.random() * 10) + 1) * 20;
+}
+
+/* ============================================================
+   MAIN LOOP
+   ============================================================ */
+function game_loop() {
+
+    if (!running) return;
+
+    /* ===== UPDATE ===== */
+    if (keys["ArrowLeft"] && px > 0) px -= w;
+    if (keys["ArrowRight"] && px < 400) px += w;
+
+    /* ===== RENDER ===== */
+    clear_screen("#202020");
+    draw_rect(px, py, w, h, "#000000");
+
+    // Array of meteors for easier iteration
+    const meteors = [
+        {x:m1x, y:m1y}, {x:m2x, y:m2y}, {x:m3x, y:m3y}, {x:m4x, y:m4y}, 
+        {x:m5x, y:m5y}, {x:m6x, y:m6y}, {x:m7x, y:m7y}, {x:m8x, y:m8y},
+        {x:m9x, y:m9y}, {x:m10x, y:m10y}
+    ];
+
+    meteors.forEach((m, i) => {
+        draw_rect(m.x, m.y, w, h, "#ffa500");
+        draw_rect(m.x, m.y - h, w, h, "#ff0000");
+        m.y += h;
+
+        if (m.y >= 400) {
+            m.y = (Math.floor(Math.random() * 10) + 1) * 20;
+            m.x = (Math.floor(Math.random() * 20) + 1) * 20;
+            count += 1;
+        } else if (m.y === py && m.x === px) {
+            score = 0;
+            reset();
+        }
+
+        // Update meteor positions back to variables
+        if(i===0){m1x=m.x;m1y=m.y;}
+        if(i===1){m2x=m.x;m2y=m.y;}
+        if(i===2){m3x=m.x;m3y=m.y;}
+        if(i===3){m4x=m.x;m4y=m.y;}
+        if(i===4){m5x=m.x;m5y=m.y;}
+        if(i===5){m6x=m.x;m6y=m.y;}
+        if(i===6){m7x=m.x;m7y=m.y;}
+        if(i===7){m8x=m.x;m8y=m.y;}
+        if(i===8){m9x=m.x;m9y=m.y;}
+        if(i===9){m10x=m.x;m10y=m.y;}
+    });
+
+    draw_text("score: " + score, 10, 20);
+
+    if (count >= 10) {
+        count = 0;
+        score += 1;
+    }
+
+    setTimeout(() => {
+        requestAnimationFrame(game_loop);
+    }, 100);
+}
+
+game_loop();
+</script>
+</body>
+</html>
